@@ -1,16 +1,23 @@
 import csv
 
-with open("data.csv", encoding="utf-8") as file:
-    lines = list(csv.reader(file))[1:]
+def load_csv(path):
+    with open(path, newline="", encoding="utf-8") as file:
+        rows = list(csv.reader(file))[1:]
+        km = [float(row[0]) for row in rows]
+        price = [float(row[1]) for row in rows]
 
-km = [int(line[0]) for line in lines]
-price = [int(line[1]) for line in lines]
+        return km, price
 
-print(f"Number of cars (m) : {len(km)}")
-print ("first 3 cars :")
+def main():
+    km, price = load_csv("data.csv")
+    m = len(km)
 
-for i in range(3):
-    print(f" Car {i + 1} : {km[i]} km -> price {price[i]}")
+    print(f"Number of cars : {m}")
+    print(f"km   -> min {min(km):.0f} | max = {max(km):.0f} | moyenne = {sum(km) / m:.2f}")
+    print(f"price   -> min {min(price):.0f} | max = {max(price):.0f} | moyenne = {sum(price) / m:.2f}")
 
-print(f" km min / max : {min(km)} / {max(km)} km")
-print(f" price min / max : {min(price)} / {max(price)}")
+    for i, (k, p) in enumerate(zip(km[:3], price[:3])):
+        print(f"[{i}] {k:.0f} km -> {p:.0f}")
+
+if __name__ == "__main__":
+    main()
